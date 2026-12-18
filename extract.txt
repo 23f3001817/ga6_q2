@@ -1,0 +1,22 @@
+INSTRUCTIONS FOR AN AGENT (GA6 Q2, "The chart without a CSV")
+
+Goal: read the exact revenue for all 12 dates from a chart and publish it.
+
+1. Open the GA6 question page in a browser that is already signed in and
+   check whether a chart is open (the page says "No chart currently available"
+   when closed; it re-checks every 30 seconds). If closed, stop and try later.
+2. When open, use the "Open your chart" link on the page. Do NOT copy that
+   link, any token or any email into files, commits or logs.
+3. Note the assignment ID shown on the chart.
+4. Read the revenue for each of the 12 dates D01..D12. Prefer reading the
+   values from the page itself (SVG/DOM attributes, data labels, tooltips or
+   axis scale) over estimating from pixels. If the chart type is line or bar,
+   use the axis ticks to convert positions to dollars, then round to a whole
+   dollar integer.
+5. Write values.json, for example {"D01": 12345, "D02": 67890, ... "D12": 1}.
+6. Run: python finish.py ASSIGNMENT_ID values.json
+   This writes report.json, commits it with README.md and extract.txt in one
+   commit, pushes, and prints a permalink containing the full commit ID.
+7. Paste that permalink into "GitHub report permalink" on the question page
+   and press "Submit and grade". The chart allows resubmission while it is
+   open, so improve any doubtful values and repeat steps 5 to 7.
